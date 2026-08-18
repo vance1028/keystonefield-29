@@ -6,10 +6,6 @@ import (
 	"time"
 )
 
-func detachedWorkerContext(ctx context.Context) context.Context {
-	return context.WithoutCancel(ctx)
-}
-
 type Health struct {
 	running   atomic.Bool
 	lastRun   atomic.Int64

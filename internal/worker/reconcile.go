@@ -34,12 +34,9 @@ func (p *Periodic) Run(ctx context.Context) error {
 			return err
 		}
 		if p.run != nil {
-			runCtx := detachedWorkerContext(ctx)
-			go func() {
-				if err := p.run.Reconcile(runCtx, time.Now().UTC()); err != nil && ctx.Err() == nil {
-					p.log.Error("periodic reconcile failed", "error", err)
-				}
-			}()
+			if err := p.run.Reconcile(ctx, time.Now().UTC()); err != nil && ctx.Err() == nil {
+				p.log.Error("periodic reconcile failed", "error", err)
+			}
 		}
 		select {
 		case <-ctx.Done():
